@@ -1,8 +1,11 @@
 /**
  * 301 duplicate hosts to https://aiengineerguide.com, keeping path and query.
  *
- * Cloudflare Pages `_redirects` cannot match on hostname, so www and the
- * production *.pages.dev alias keep serving a full 200 copy unless this runs.
+ * Cloudflare Pages `_redirects` cannot match on hostname (those lines are
+ * skipped). This function is what actually runs on Pages. Checked on a
+ * preview deploy: Host and request URL hostname are both the public host,
+ * and a non-canonical host returns 301 to the apex with the same path.
+ *
  * Preview aliases (<branch-or-hash>.<project>.pages.dev) are not redirected,
  * so a branch deploy stays reviewable. Local wrangler hosts are not redirected.
  *
@@ -28,8 +31,9 @@ export function shouldRedirectHost(host) {
   ) {
     return false;
   }
-  // Temporary: preview aliases redirect too, to confirm the 301 on
-  // Cloudflare's edge. The exemption comes back in the next commit.
+  // <preview>.<project>.pages.dev has 4+ labels. The bare production alias
+  // <project>.pages.dev has 3 and must redirect.
+  if (host.endsWith(".pages.dev") && host.split(".").length >= 4) return false;
   return true;
 }
 
@@ -41,28 +45,9 @@ export function canonicalURL(requestUrl) {
   return dest;
 }
 
-function withHostMarks(response, request) {
-  const headers = new Headers(response.headers);
-  headers.set("x-aeg-host", requestHost(request) || "-");
-  try {
-    headers.set("x-aeg-url-host", new URL(request.url).hostname);
-  } catch {
-    headers.set("x-aeg-url-host", "-");
-  }
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
-}
-
 export async function onRequest(context) {
   const { request } = context;
-  // Host is the name the browser used. request.url can differ behind the
-  // edge, so the decision is based on Host and the Location is rebuilt
-  // from the request URL with only the host changed.
-  if (!shouldRedirectHost(requestHost(request))) {
-    return withHostMarks(await context.next(), request);
-  }
-  return withHostMarks(Response.redirect(canonicalURL(request.url).href, 301), request);
+  // Host is the public name. On Cloudflare Pages it matches the URL hostname.
+  if (!shouldRedirectHost(requestHost(request))) return context.next();
+  return Response.redirect(canonicalURL(request.url).href, 301);
 }
