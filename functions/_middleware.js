@@ -28,9 +28,8 @@ export function shouldRedirectHost(host) {
   ) {
     return false;
   }
-  // <preview>.<project>.pages.dev has 4+ labels. The bare production alias
-  // <project>.pages.dev has 3 and must redirect.
-  if (host.endsWith(".pages.dev") && host.split(".").length >= 4) return false;
+  // Temporary: preview aliases redirect too, to confirm the 301 on
+  // Cloudflare's edge. The exemption comes back in the next commit.
   return true;
 }
 
