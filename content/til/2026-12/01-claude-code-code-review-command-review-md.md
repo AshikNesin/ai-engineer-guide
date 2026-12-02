@@ -13,6 +13,6 @@ Claude Code has [/code-review](https://code.claude.com/docs/en/code-review-local
 
 It now let's you write instruction in a dedicated file called `REVIEW.md` similar to `AGENTS.md` but specifically for code review.
 
-You need to place it at the root of your director.
+You need to place it at the root of your director. And when you run the /code-review command it'll always read from origin/HEAD (your **default branch**) not the current branch.
 
 https://code.claude.com/docs/en/changelog#2-1-333
