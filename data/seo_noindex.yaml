@@ -1,0 +1,84 @@
+# Posts to keep out of search engines without editing the post file.
+# The post's own `noindex: true` front matter (set in qblog) still works; this list
+# is the repo-side override, so a qblog re-sync cannot undo it. One slug per line,
+# the last path segment of the URL: /til/<slug>/. Remove a slug to index it again.
+#
+# Added 2026-12-10: under 100 words of prose and under 50 words of code, and
+# either under 10 Google clicks from Aug 2025 to 17 Apr 2026, or published after
+# the 18 Apr 2026 drop with under 2 clicks since.
+slugs:
+  - agentic-seo-addy-osmani
+  - agentsview-ai-coding-session-viewer
+  - ai-agent-test-real-browser-expect-dev
+  - ai-tools-system-prompts-leaked
+  - ai-trends-report-bond-capital
+  - anthropic-academy
+  - anthropic-api-format-glm-coding-plan
+  - anthropic-claude-opus-4-7-uses-more-tokens
+  - anthropic-filling-ipo
+  - artificial-analysis-ai
+  - auto-compaction-pi
+  - automatically-route-to-free-llms-in-openrouter
+  - aws-lambda-microvm
+  - aws-lightsail-openclaw
+  - claude-agent-skills
+  - claude-code-btw-command
+  - claude-code-insights-command
+  - claude-code-powerup-command
+  - claude-code-real-yolo-mode
+  - claude-managed-agents-session-budget
+  - codexbar-ai-usage-tracking
+  - compare-claude-code-prompts
+  - computer-never-held-accountable
+  - continue-shortcut-pi-coding-agent
+  - custom-domain-shelley-exe-dev
+  - custom-output-style-claude-code
+  - deepseek-search-tool
+  - disable-git-co-author-shelley
+  - dynamic-content-skill-md-claude-code
+  - expand-paste-collapse-pi-coding-agent
+  - free-claude-code-course-by-lydia-hallie
+  - free-search-api-tinyfish
+  - github-copilot-usage-based-billing
+  - glm-5-2-claude-code
+  - glm-5-3
+  - gpu-glossary-by-modal-com
+  - hackmyclaw-experiment-learnings
+  - huggingface-llm-evaluation-guidebook-v2
+  - improve-quality-claude-code-plan-mode
+  - leaderboard-for-llm-with-web-search
+  - learning-mode-claude-code
+  - linkedin-unofficial-mcp
+  - llama-cpp-zed
+  - llms-in-2025
+  - mcp-agentic-ai-foundation
+  - mcp-support-chatgpt
+  - mdn-mcp-server
+  - microsoft-execution-container
+  - ollama-desktop-app
+  - ollama-openai-gpt-oss
+  - openai-codex-workflow-catelog
+  - openai-gpt-5-2
+  - openai-gpt-5-4
+  - openai-gpt-5-codex
+  - openai-prompt-guidance-gpt-5-5
+  - openai-responses-api-websocket
+  - openclaw-use-cases
+  - openrouter-free-models-healer-hunter-alpha
+  - openrouter-pi-coding-agent
+  - opensource-alternative-claude-design
+  - pi-claude-code
+  - pi-transcribe
+  - px0-read-only-ide
+  - response-caching-openrouter
+  - shadcn-improve-ai-skill
+  - shopify-river-ai-agent
+  - show-me-skill-dex-horthy
+  - ssh-image-paste-ai-agents-glance-sh
+  - subagent-model-claude-code
+  - upstash-box-browser
+  - vercel-ai-gateway-glm-5-2-claude-code
+  - visual-plan-skill
+  - vitest-since-last-run-flag
+  - xiaomi-mimo-token-plan-models-in-opencode
+  - zed-agent-sandbox

@@ -1,0 +1,5 @@
+{{- /* true when a page must stay out of search engines: `noindex: true` in its
+       front matter, or its slug listed in data/seo_noindex.yaml. */ -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- $listed := and .IsPage (in (site.Data.seo_noindex.slugs | default slice) $slug) -}}
+{{- return (or (not (not .Params.noindex)) $listed) -}}

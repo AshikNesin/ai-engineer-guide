@@ -80,3 +80,4 @@ Blog posts are organized by year/month in `content/blog/YYYY-MM/` format. Each p
 - Custom 404 page with tracking integration
 - Umami analytics integration
 - Cloudinary-based OG image generation
+- Noindex: `noindex: true` in a post's front matter, or its slug in `data/seo_noindex.yaml` (repo-side list; a qblog sync cannot undo it). Both add `robots noindex, follow` and drop the page from the sitemap. Tag pages are always noindex.
