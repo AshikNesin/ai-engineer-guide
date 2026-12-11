@@ -2,8 +2,9 @@
 
 {{/* Per-post noindex support for TIL SOP
    noindex: true        -> exclude from all search engines (robots noindex,follow)
-   noindex_google: true -> exclude from Google only (googlebot noindex) */}}
-{{ if .Params.noindex }}
+   noindex_google: true -> exclude from Google only (googlebot noindex)
+   A slug in data/seo_noindex.yaml counts as noindex: true. */}}
+{{ if partial "is-noindex.html" . }}
 <meta name="robots" content="noindex, follow">
 {{ end }}
 {{ if or .Params.noindex_google .Params.google_noindex }}
@@ -14,11 +15,10 @@
 <meta name="robots" content="noindex">
 {{ end }}
 
+{{/* Tag pages are link lists with no text of their own: keep them out of the
+   index, let crawlers follow the links. */}}
 {{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}
-{{ if and (eq .Kind "term") (gt (len .Pages) 2) }}
-{{ else }}
 <meta name="robots" content="noindex, follow">
-{{ end }}
 {{ end }}
 
 {{- $desc := "" -}}
