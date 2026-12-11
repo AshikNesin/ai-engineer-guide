@@ -14,7 +14,6 @@ slugs:
   - ai-trends-report-bond-capital
   - anthropic-academy
   - anthropic-api-format-glm-coding-plan
-  - anthropic-claude-opus-4-7-uses-more-tokens
   - anthropic-filling-ipo
   - artificial-analysis-ai
   - auto-compaction-pi
@@ -43,7 +42,6 @@ slugs:
   - glm-5-2-claude-code
   - glm-5-3
   - gpu-glossary-by-modal-com
-  - hackmyclaw-experiment-learnings
   - huggingface-llm-evaluation-guidebook-v2
   - improve-quality-claude-code-plan-mode
   - leaderboard-for-llm-with-web-search
