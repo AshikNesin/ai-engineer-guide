@@ -40,11 +40,10 @@ enableRobotsTXT = true
   # Hint: It's good practise to also put a "favicon.ico"-file into your "static"-folder.
   favicon = "images/logo-icon.svg"
 
-  # These "images" are used for the structured data templates. This will show up, when
-  # services like Twitter or Slack want to generate a preview of a link to your site.
-  # See https://gohugo.io/templates/internal#twitter-cards and
-  # https://gohugo.io/templates/internal#open-graph.
-  images = ["images/share.png"]
+  # Social/OG images are generated per page in layouts/partials/og-image-url.html
+  # (front-matter images/cover first, otherwise the branded Cloudinary card).
+  # Do not set a site-wide `images` default here: Hugo's internal templates would
+  # emit it ahead of the branded image, and crawlers take the first og:image.
 
   # Another "title" :-). This one is used as the site_name on the Hugo's internal
   # opengraph structured data template.
