@@ -39,8 +39,31 @@
 {{- $desc = delimit (split $desc "\n") " " -}}
 <meta name="description" content="{{ $desc }}" />
 
-{{ template "_internal/opengraph.html" . }}
-{{ template "_internal/twitter_cards.html" . }}
+{{- /* Resolve the one social image for this page so it is never emitted twice.
+   Hugo's internal opengraph template still emits the page's own front-matter
+   images (or a matching page resource) first; everything else falls back to
+   the branded Cloudinary card. The internal twitter_cards template is not used
+   because it keys its card type off the presence of the site-wide `images`
+   param, which we no longer set. */ -}}
+{{- $img := partial "og-image-url.html" . -}}
+{{- $pageImages := .Params.images | default slice -}}
+{{- $resourceImage := false -}}
+{{- $resources := .Resources.ByType "image" -}}
+{{- $featured := $resources.GetMatch "*feature*" -}}
+{{- if not $featured -}}{{- $featured = $resources.GetMatch "{*cover*,*thumbnail*}" -}}{{- end -}}
+{{- if $featured -}}{{- $resourceImage = true -}}{{- end -}}
+{{- $siteImages := .Site.Params.images | default slice -}}
+{{- $internalEmitsImage := or (gt (len $pageImages) 0) $resourceImage (gt (len $siteImages) 0) -}}
 
-{{ partial "og-image.html" . }}
+{{ template "_internal/opengraph.html" . }}
+{{- if not $internalEmitsImage }}
+<meta property="og:image" content="{{ $img }}" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="836" />
+{{- end }}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ .Title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $img }}" />
+
 {{ partial "json-ld.html" . }}
