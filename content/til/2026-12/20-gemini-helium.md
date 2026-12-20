@@ -13,6 +13,8 @@ Google has recently released Gemini Helium model. A cost effective model that is
 
 Based on benchmarks, it is as good as Sonnet 5.5 or GPT-6.1 Terra.
 
+If you plan on using it for say a chat or something where good enough model is sufficient, then this model might be a good choice.
+
 ![HZ1V85FXwAAxy-9.png](https://cdn.qblog.nesin.io/f_auto,q_auto/qblog/AIEngineerGuide/2026-12/tmuurtdso0enc0qmvazg)
 
 
