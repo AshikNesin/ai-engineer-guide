@@ -15,6 +15,9 @@ Earendil has release [Pi Roam](https://pi.dev/roam)
 
 ![image.png](https://cdn.qblog.nesin.io/f_auto,q_auto/qblog/AIEngineerGuide/2026-12/iruklpivbyugyotspdso)
 
+Here is a quick demo by Armin
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_4m0BP7sQRQ?si=yd_aXyk1cOZu4j2g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Reference
 - https://earendil.com/posts/pi-roam/
