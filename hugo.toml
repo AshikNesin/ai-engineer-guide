@@ -12,6 +12,12 @@ copyright = "Copyright © 2024-2026, Nesin Technologies LLP."
 languageCode = "en-US"
 timeZone = "Asia/Kolkata"
 
+# qblog writes frontmatter dates as UTC midnight (YYYY-MM-DDT00:00:00.000Z),
+# which is 05:30 IST the same day. A post published just after midnight IST
+# would otherwise be treated as future-dated and dropped from the build until
+# 05:30, leaving it missing from the site, index, feed and sitemap.
+buildFuture = true
+
 # Generate a nice robots.txt for SEO
 enableRobotsTXT = true
 
